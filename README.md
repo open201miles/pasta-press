@@ -286,10 +286,10 @@ pastapress text "This is a raw draft text that needs stylistic refinement."
 
 PastaPress is part of the **ellmos-ai** and **open-bricks** ecosystem:
 
-- **[ellmos-codecommander-mcp](https://github.com/ellmos-ai/ellmos-codecommander-mcp)**: MCP code analysis, AST inspection, and structural editing.
-- **[n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager)**: Visual workflow graph viewer, SQLite decision audit, and multi-server sync for n8n.
-- **[decision-clicker](https://github.com/ellmos-ai/decision-clicker)**: Interactive CLI decision tracking and intake management.
-- **[prompt-listener](https://github.com/ellmos-ai/prompt-listener)**: Local prompt queueing and automated agent execution service.
+- **[ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp)**: MCP code analysis, AST inspection, and structural editing.
+- **[n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager)**: Visual workflow graph viewer, SQLite decision audit, and multi-server sync for n8n.
+- **[decision-clicker](https://github.com/open201miles/decision-clicker)**: Interactive CLI decision tracking and intake management.
+- **[prompt-listener](https://github.com/open201miles/prompt-listener)**: Local prompt queueing and automated agent execution service.
 - **[open-bricks](https://github.com/open-bricks)**: Open umbrella ecosystem for developer productivity modules.
 
 ---

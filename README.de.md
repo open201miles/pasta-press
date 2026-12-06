@@ -297,10 +297,10 @@ pastapress text "Dies ist ein Rohentwurf, der stilistisch aufgewertet werden sol
 
 PastaPress ist Teil des Ökosystems von **ellmos-ai** und **open-bricks**:
 
-- **[ellmos-codecommander-mcp](https://github.com/ellmos-ai/ellmos-codecommander-mcp)**: MCP-Code-Analyse, AST-Prüfung und strukturelle Code-Transformation.
-- **[n8n-workflow-manager](https://github.com/ellmos-ai/n8n-workflow-manager)**: Visueller Workflow-Graph-Viewer, SQLite-Entscheidungsaudit und Multi-Server-Sync für n8n.
-- **[decision-clicker](https://github.com/ellmos-ai/decision-clicker)**: Interaktives CLI-Entscheidungstracking und Mandanten-Management.
-- **[prompt-listener](https://github.com/ellmos-ai/prompt-listener)**: Lokale Prompt-Warteschlange und automatisierter Agenten-Ausführungsdienst.
+- **[ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp)**: MCP-Code-Analyse, AST-Prüfung und strukturelle Code-Transformation.
+- **[n8n-workflow-manager](https://github.com/open201miles/n8n-workflow-manager)**: Visueller Workflow-Graph-Viewer, SQLite-Entscheidungsaudit und Multi-Server-Sync für n8n.
+- **[decision-clicker](https://github.com/open201miles/decision-clicker)**: Interaktives CLI-Entscheidungstracking und Mandanten-Management.
+- **[prompt-listener](https://github.com/open201miles/prompt-listener)**: Lokale Prompt-Warteschlange und automatisierter Agenten-Ausführungsdienst.
 - **[open-bricks](https://github.com/open-bricks)**: Offene Dachorganisation für modulare Entwicklerwerkzeuge.
 
 ---
