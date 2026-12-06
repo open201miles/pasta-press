@@ -205,7 +205,7 @@ against the source. AI-disclosure requirements remain unaffected.
 Ensure you have Python 3.10+ installed (Python 3.12+ recommended).
 
 ```bash
-git clone https://github.com/ellmos-ai/pasta-press.git
+git clone https://github.com/open201miles/pasta-press.git
 cd pasta-press
 pip install -e .
 ```

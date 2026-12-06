@@ -65,7 +65,7 @@ and license terms.
 ```spdx
 PackageName: pasta-press
 PackageVersion: 1.2.2
-PackageDownloadLocation: https://github.com/ellmos-ai/pasta-press
+PackageDownloadLocation: https://github.com/open201miles/pasta-press
 PackageLicenseDeclared: MIT
 PackageLicenseConcluded: MIT
 FilesAnalyzed: false
