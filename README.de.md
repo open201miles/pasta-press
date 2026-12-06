@@ -212,7 +212,7 @@ abzugleichen. Gesetzliche Kennzeichnungspflichten bleiben unberührt.
 Voraussetzung ist Python 3.10+ (Python 3.12+ empfohlen).
 
 ```bash
-git clone https://github.com/ellmos-ai/pasta-press.git
+git clone https://github.com/open201miles/pasta-press.git
 cd pasta-press
 pip install -e .
 ```

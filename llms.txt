@@ -6,7 +6,7 @@
 - License: MIT (Code) / THIRD_PARTY_LICENSES.md (Dependencies)
 - Last-checked: 2026-09-18
 - Status: Active development
-- Repository: https://github.com/ellmos-ai/pasta-press
+- Repository: https://github.com/open201miles/pasta-press
 
 ## Core Modules & API
 
