@@ -1,6 +1,8 @@
 # CHANGELOG
 
 ## [Unreleased] - 2026-09-18
+### Security (2026-12-14)
+- **Security contact fallback**: private vulnerability reporting is not enabled for this repository, so the "Report a vulnerability" button alone left no working report path. `SECURITY.md` now links the advisory form directly and names a detail-free "Security contact request" issue as fallback; there is no monitored security mailbox. The 48-hour / 5-business-day times are best-effort targets, not a contractual SLA. New contract test `tests/test_security_policy.py`.
 ### Added
 - **Pfad B Visual Architecture & Discoverability**: Dual Mermaid diagrams in `README.md` and `README.de.md` (`flowchart TD` system topology with quoted node labels and `sequenceDiagram` processing lifecycle with `autonumber` and zero semicolons).
 - **Bilingual Navigation Parity**: Reciprocal quick navigation anchors across English and German documentation.

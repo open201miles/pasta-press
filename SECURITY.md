@@ -13,12 +13,21 @@ Currently, only the `master` branch and latest releases are supported with secur
 
 Please report security vulnerabilities (e.g. prompt injection, unauthorized
 network access in dependencies, unhandled file I/O exploits) privately via
-**GitHub Security Advisories** ("Report a vulnerability" on the Security tab
-of this repository).
+**GitHub Security Advisories** ([Report a vulnerability](https://github.com/open201miles/pasta-press/security/advisories/new)
+on the Security tab of this repository).
 
-Do NOT create public issues for security vulnerabilities.
+**Fallback if the link above shows no reporting form** (private reporting is not
+enabled for this repository): open a
+[detail-free security contact request](https://github.com/open201miles/pasta-press/issues/new?title=Security%20contact%20request)
+that contains only the words "Security contact request" - no vulnerability
+details, logs, paths or data. A maintainer will then arrange a private channel.
 
-### Service Level Agreement (SLA)
+There is currently no monitored security mailbox; please do not report by
+e-mail. Do NOT create public issues with vulnerability details.
+
+### Response targets
+These are best-effort maintainer targets, not a contractual guarantee.
+
 - **Initial Response:** Within **48 hours** of report submission.
 - **Triage & Status Update:** Within **5 business days**.
 - **Fix Delivery & Disclosure:** Coordinated release and security advisory publication upon patch verification.
