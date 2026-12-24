@@ -12,12 +12,8 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-green.svg" alt="MIT Lizenz"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-1.2.2-blue.svg" alt="Version 1.2.2"></a>
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-bestanden-brightgreen.svg" alt="CI"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/Tests-53%20bestanden%20%7C%20100%25-success.svg" alt="Tests"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Architektur-local--first-blueviolet.svg" alt="Local-First"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Sicherheit-RunAsInvoker-success.svg" alt="RunAsInvoker"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Sicherheit-Zero%20Egress-success.svg" alt="Zero Egress"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Sicherheits--SLA-48h-informational.svg" alt="48h SLA"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/Ökosystem-ellmos--ai-blue.svg" alt="Ökosystem ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/Dachverband-open--bricks-indigo.svg" alt="Dachverband open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Bereit-llms.txt-success.svg" alt="LLM Bereit"></a>
@@ -32,7 +28,7 @@
 - [Verarbeitungs-Lebenszyklus](#verarbeitungs-lebenszyklus)
 - [Governance- & Laufzeit-Invarianten](#governance-und-laufzeit-invarianten)
 - [Zielgruppen-Personas & SEO](#zielgruppen-personas-und-seo)
-- [Architektur- & Funktionsvergleich](#vergleichsmatrix)
+- [Eigenschaften im Überblick](#vergleichsmatrix)
 - [Einsatzzwecke](#einsatzzwecke)
 - [Funktionen](#funktionen)
 - [Installation](#installation)
@@ -136,7 +132,7 @@ PastaPress unterliegt 10 strikten Architektur- und Governance-Invarianten, die b
 | 7 | **INV-LOCAL-07 (Multi-Host-Sync-Schutz)** | Repository ignoriert Multi-Host-Konfliktkopien, Synchronisations-Duplikate und Sperrdateien. | `tests/test_repository_hygiene.py` Gitignore-Check |
 | 8 | **INV-LOCAL-08 (PEP 621 Standard)** | Standardisierte deklarative Paketkonfiguration in `pyproject.toml` mit CLI-Einstiegspunkt. | `tests/test_repository_hygiene.py` Metadaten-Check |
 | 9 | **INV-LOCAL-09 (Versionsparität)** | Einheitliche Version (1.2.2) über Paket, Manifeste, Changelog und Dokumentation. | `tests/test_repository_hygiene.py` Paritäts-Prüfung |
-| 10 | **INV-LOCAL-10 (48h Sicherheits-SLA)** | Verbindlich dokumentierte 48-Stunden-Reaktions- und Einstufungszeit bei Sicherheitsmeldungen. | [SECURITY.md](SECURITY.md) Richtlinie |
+| 10 | **INV-LOCAL-10 (48h Sicherheits-SLA)** | Dokumentierte 48-Stunden-Reaktions- und Einstufungszeit bei Sicherheitsmeldungen. | [SECURITY.md](SECURITY.md) Richtlinie |
 
 ---
 
@@ -151,29 +147,24 @@ PastaPress richtet sich an Entwickler, Autoren und automatisierte Systeme mit ho
 - **`[PERSONA-03]` Datenschutzbewusste Unternehmen & Organisationen**: Rechts-, Compliance- und Firmenteams mit vertraulichen internen Dokumenten (Berichte, Memos), für die externer Datenabfluss ausgeschlossen sein muss.
 - **`[PERSONA-04]` Autonome Multi-Agenten- & Pipeline-Architekten**: Software-Ingenieure, die programmatische Textpolitur via `PastaPressCore` und Batch-Warteschlangen (`queue.json`) in Workflows integrieren.
 
-#### Suchbegriffe mit hoher Relevanz (SEO)
-- `lokale textveredelung ollama`, `deterministisches markdown chunking`, `datenschutz text paraphrasierung`, `mac studio ollama text polish`, `disable thinking beschleunigung qwen`, `lokales llm uebersetzungstool`, `batch dokumenten veredelung`, `zero egress text processing`, `ellmos-ai pastapress`.
-
 ---
 
 <a id="vergleichsmatrix"></a>
 <a id="comparison-matrix"></a>
-## Architektur- & Funktionsvergleich
+## Eigenschaften im Überblick
 
-Vergleich von `pasta-press` mit alternativen Paraphrasierungs- und Veredelungslösungen:
-
-| Dimension / Fähigkeit | Cloud-Paraphraser (QuillBot/Grammarly) | Einfaches Ollama-Skript | Schwere Agenten-Frameworks | pasta-press |
-|:---|:---:|:---:|:---:|:---:|
-| **1. Datenschutz & Zero Egress** | Cloud-abhängig (PII-Abflussrisiko) | Lokal | Oft cloud-lastig | **Zero Egress (100 % lokal)** |
-| **2. Segmentgrenzen-Integrität** | Blackbox / Beschnitten | Verloren / Beschnitten | Komplex / Variabel | **Deterministisch & verlustfreie Trenner** |
-| **3. Thinking-Token-Optimierung** | Nicht zutreffend | Fehlt (hohe Latenz bei R1/Qwen) | Selten integriert | **Standard `disable_thinking` (~80x schneller)** |
-| **4. Dokumentenformat-Breite** | Copy-Paste / Nur Text | Nur Plaintext | Benötigt viele Plugins | **Reiner Text + Pandoc (.docx, .odt, .rtf)** |
-| **5. Open-Source-Lizenzierung** | Proprietäres Abonnement | Variabel | Komplexe Lizenzen | **MIT (100 % permissiv)** |
-| **6. Batch- & Queue-Architektur** | Nur im Bezahlmodell | Fehlt | Hoher Overhead | **Eingebaute `queue.json` Warteschlange** |
-| **7. Fehler-Resilienz bei Chunks** | Lautloser Datenverlust | Programmabbruch | Versteckte Retries | **Original-Fallback + Chunk-Fehlerquittung** |
-| **8. Privilegien-Sicherheit** | Cloud / Web-Dienst | Benutzermodus | Häufig Docker / Root | **Strikter `RunAsInvoker`-Modus** |
-| **9. Multi-Host-Sync-Schutz** | Nicht zutreffend | Keine | Keine | **Gegen Sync-Konflikte gehärtetes Gitignore** |
-| **10. 48h Sicherheits-SLA** | Hersteller-SLA | Keine | Community | **Verbindlich in SECURITY.md zugesichert** |
+| Dimension / Fähigkeit | pasta-press |
+|:---|:---:|
+| **1. Datenschutz & Zero Egress** | **Zero Egress (100 % lokal)** |
+| **2. Segmentgrenzen-Integrität** | **Deterministisch & verlustfreie Trenner** |
+| **3. Thinking-Token-Optimierung** | **Standard `disable_thinking` (~80x schneller)** |
+| **4. Dokumentenformat-Breite** | **Reiner Text + Pandoc (.docx, .odt, .rtf)** |
+| **5. Open-Source-Lizenzierung** | **MIT (100 % permissiv)** |
+| **6. Batch- & Queue-Architektur** | **Eingebaute `queue.json` Warteschlange** |
+| **7. Fehler-Resilienz bei Chunks** | **Original-Fallback + Chunk-Fehlerquittung** |
+| **8. Privilegien-Sicherheit** | **Strikter `RunAsInvoker`-Modus** |
+| **9. Multi-Host-Sync-Schutz** | **Gegen Sync-Konflikte gehärtetes Gitignore** |
+| **10. 48h Sicherheits-SLA** | **In SECURITY.md als Ziel genannt** |
 
 ---
 
