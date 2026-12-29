@@ -12,12 +12,8 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.2-blue.svg" alt="Version 1.2.2"></a>
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen.svg" alt="CI"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-53%20passed%20%7C%20100%25-success.svg" alt="Tests"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/architecture-local--first-blueviolet.svg" alt="Local-First"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-RunAsInvoker-success.svg" alt="RunAsInvoker"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-Zero%20Egress-success.svg" alt="Zero Egress"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h-informational.svg" alt="48h SLA"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg" alt="Ecosystem ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg" alt="Umbrella open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg" alt="LLM Ready"></a>
@@ -32,7 +28,7 @@
 - [Processing Lifecycle](#processing-lifecycle)
 - [Governance & Runtime Invariants](#governance-and-runtime-invariants)
 - [Target Audience Personas & SEO](#target-personas-and-seo)
-- [Architecture & Feature Comparison](#comparison-matrix)
+- [At a glance](#comparison-matrix)
 - [Use Cases](#use-cases)
 - [Features](#features)
 - [Installation](#installation)
@@ -133,7 +129,7 @@ PastaPress adheres to 10 strict architectural and governance invariants verified
 | 7 | **INV-LOCAL-07 (Multi-Host Sync Safe)** | Repository ignores multi-host conflict files, sync duplicates, and system locks. | `tests/test_repository_hygiene.py` gitignore checks |
 | 8 | **INV-LOCAL-08 (PEP 621 Standardized)** | Standard declarative packaging in `pyproject.toml` with `pastapress` console script. | `tests/test_repository_hygiene.py` metadata checks |
 | 9 | **INV-LOCAL-09 (Manifest Parity)** | Unified version numbering across package, manifests, changelog, and documentation. | `tests/test_repository_hygiene.py` parity check |
-| 10 | **INV-LOCAL-10 (48h Security SLA)** | Formally committed 48-hour response and triage SLA for reported security issues. | [SECURITY.md](SECURITY.md) policy gate |
+| 10 | **INV-LOCAL-10 (48h Security SLA)** | Documented 48-hour response and triage goal for reported security issues. | [SECURITY.md](SECURITY.md) policy gate |
 
 ---
 
@@ -147,28 +143,23 @@ PastaPress is designed for users and systems that require local-first privacy, d
 - **`[PERSONA-03]` Privacy-Conscious Organizations & Enterprise Authors**: Legal, compliance, and enterprise teams handling sensitive internal documents (reports, memos, briefs) requiring guaranteed Zero External Network Egress.
 - **`[PERSONA-04]` Autonomous Multi-Agent & Pipeline Architects**: Engineers embedding programmatic text polishing into agent pipelines via `PastaPressCore` and batch queueing (`queue.json`).
 
-#### High-Intent Discoverability & Search Keywords
-- `local text refinement ollama`, `deterministic markdown chunking`, `privacy-first text paraphrasing`, `mac studio ollama text polish`, `disable thinking reasoning token speedup`, `local llm translation tool`, `batch document text refiner`, `zero egress text processing`, `ellmos-ai pastapress`.
-
 ---
 
 <a id="comparison-matrix"></a>
-## Architecture & Feature Comparison
+## At a glance
 
-Comparison of `pasta-press` with alternative paraphrasing and text-refinement workflows:
-
-| Dimension / Capability | Cloud Paraphrasers (QuillBot/Grammarly) | Naive Ollama Script | Heavy Agent Frameworks | pasta-press |
-|:---|:---:|:---:|:---:|:---:|
-| **1. Data Privacy & Egress** | Cloud-dependent (PII leak risk) | Local | Often cloud-biased | **Zero Egress (100% Local)** |
-| **2. Chunk Boundary Integrity** | Blackbox / Truncated | Lost / Truncated | Complex / Variable | **Deterministic & lossless delimiters** |
-| **3. Thinking Token Optimization** | N/A | Missing (high latency on R1/Qwen) | Selten integriert | **Default `disable_thinking` (~80x speedup)** |
-| **4. Document Format Breadth** | Copy-paste / Text only | Plain text only | Requires heavy plugins | **Native Text + Pandoc (.docx, .odt, .rtf)** |
-| **5. Open Source Licensing** | Proprietary subscription | Variable | Complex licenses | **MIT (100% Permissive)** |
-| **6. Batch & Queue Architecture** | Paid tier only | Missing | Heavy overhead | **Built-in `queue.json` batch mode** |
-| **7. Partial Failure Resilience** | Silent loss | Process crash | Hidden retries | **Original fallback + chunk metric receipt** |
-| **8. Non-Elevation Security** | Cloud / Web only | User space | Often Docker / Root | **Strict `RunAsInvoker` mode** |
-| **9. Multi-Host Sync Guardrails** | N/A | None | None | **Gitignore hardened against sync conflicts** |
-| **10. 48-Hour Coordinated SLA** | Vendor SLA | None | Community | **Committed in SECURITY.md** |
+| Dimension / Capability | pasta-press |
+|:---|:---:|
+| **1. Data Privacy & Egress** | **Zero Egress (100% Local)** |
+| **2. Chunk Boundary Integrity** | **Deterministic & lossless delimiters** |
+| **3. Thinking Token Optimization** | **Default `disable_thinking` (~80x speedup)** |
+| **4. Document Format Breadth** | **Native Text + Pandoc (.docx, .odt, .rtf)** |
+| **5. Open Source Licensing** | **MIT (100% Permissive)** |
+| **6. Batch & Queue Architecture** | **Built-in `queue.json` batch mode** |
+| **7. Partial Failure Resilience** | **Original fallback + chunk metric receipt** |
+| **8. Non-Elevation Security** | **Strict `RunAsInvoker` mode** |
+| **9. Multi-Host Sync Guardrails** | **Gitignore hardened against sync conflicts** |
+| **10. 48-Hour Coordinated SLA** | **Stated in SECURITY.md** |
 
 ---
 
